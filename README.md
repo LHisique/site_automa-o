@@ -6,9 +6,10 @@ Abra `index.html` no navegador.
 
 | O quê | Onde |
 |---|---|
-| Número de WhatsApp | `WHATSAPP` no topo de `app.js` e o link `wa.me` em `index.html` |
+| Número de WhatsApp | `WHATSAPP` no topo de `app.js` e os 2 links `wa.me` em `index.html` (com a mensagem pronta) |
 | E-mail | `index.html` (contato) e `privacidade.html` |
-| CPF e hospedagem (GitHub Pages) | `privacidade.html` |
+| Hospedagem (GitHub Pages) | `privacidade.html` |
+| Prévia do link no WhatsApp | metas `og:` em `index.html` e a imagem `assets/img/previa.jpg` (1200x630) |
 | Conversas do celular | `index.html`: cada `<ol class="chat">` dentro do iPhone |
 | Poses do iPhone na rolagem | objeto `poses` em `app.js` |
 
