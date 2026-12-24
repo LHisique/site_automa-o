@@ -304,6 +304,7 @@ input:focus, textarea:focus { outline: none; border-bottom-color: var(--acento);
 .ramo-topo { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; justify-items: start; gap: 56px; padding: 120px var(--margem) 80px; }
 .ramo-topo .iphone { justify-self: center; box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); border-radius: var(--r); }
 .ramo .passos h3 { margin-top: 0; }
+.ramo .heroi-titulo { text-wrap: balance; }
 
 /* Página de privacidade */
 .legal { max-width: 720px; margin: 0 auto; padding: 140px var(--margem) 80px; }
