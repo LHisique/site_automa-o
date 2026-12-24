@@ -128,6 +128,14 @@ $("#form-contato").addEventListener("submit", (e) => {
   aviso.textContent = "Abrimos o WhatsApp com a sua mensagem pronta.";
 });
 
+/* ---------- Botão fixo do WhatsApp: some quando já há um botão de conversa na tela ---------- */
+const comBotao = new Set();
+const vigia = new IntersectionObserver((es) => {
+  es.forEach((e) => comBotao[e.isIntersecting ? "add" : "delete"](e.target));
+  $(".zap-fixo").classList.toggle("some", comBotao.size > 0);
+});
+$$(".heroi-botoes, .meio-cta, .whats, .formulario").forEach((el) => vigia.observe(el));
+
 /* ---------- Mouse: o cursor é o do sistema; as partículas e o iPhone reagem a ele ---------- */
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, vx: 0, vy: 0, nx: 0, ny: 0 };
 addEventListener("pointermove", (e) => {
@@ -341,16 +349,17 @@ function quadro(agora) {
   lenis?.raf(agora);
   const t = (agora - t0) / 1000;
   if (!reduzido) intro = clamp((t - 0.25) / 1.8);
+  // todas as leituras de layout antes de qualquer escrita: um cálculo de layout por quadro, não vários
+  const rj = jornada.getBoundingClientRect();
   const { p, k } = poseAtual(t);
+  passoAtivo();
   iphone.style.transform = `translate3d(0, ${p.y}px, 0) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${p.s})`;
   frente.style.setProperty("--brilho", `${50 + p.ry * 1.6}%`);
   sombra.style.setProperty("--sombra", (0.7 + Math.cos(p.ry * Math.PI / 180) * 0.3).toFixed(3));
   sombra.style.setProperty("--sombra-x", `${(-p.ry * 1.2).toFixed(1)}px`);
   trocarTela(passos[Math.round(k)].dataset.passo);
-  passoAtivo();
 
   // fundo: caos no topo, fios na prática; mais discreto depois da jornada
-  const rj = jornada.getBoundingClientRect();
   const dentro = rj.bottom > innerHeight * 0.5;
   mix = lerp(mix, clamp(k, 0, 2), 0.05);
   opac = lerp(opac, dentro ? 1 : 0.28, 0.05);
